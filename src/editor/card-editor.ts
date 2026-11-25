@@ -60,6 +60,7 @@ const COMMON_LABELS: Record<string, string> = {
   solar_power_entity: '太陽光の発電電力',
   grid_power_entity: '買電・売電の電力',
   show_chart: 'グラフ',
+  show_y_axis: '縦軸の目盛り',
   devices: '機器',
   period: '期間',
   max_devices: 'エリアごとの機器の数',
