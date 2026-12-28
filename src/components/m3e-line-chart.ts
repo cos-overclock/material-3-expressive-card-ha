@@ -203,6 +203,9 @@ export class M3eLineChart extends LitElement {
     const count = this.values.reduce<number>((n, v) => n + (typeof v === 'number' && Number.isFinite(v) ? 1 : 0), 0);
     if (changed.has('values') && !this.revealed && count >= 4) {
       this.revealed = true;
+      // `revealed` isn't reactive: re-render to drop the `hidden` clip, or the
+      // chart vanishes again once the wipe-in ends (or never shows without it).
+      this.requestUpdate();
       const plot = this.renderRoot.querySelector('.plot') as HTMLElement | null;
       if (!plot || typeof plot.animate !== 'function' || prefersReducedMotion()) return;
       const t = springTransition(SPRINGS.effectsSlow);
